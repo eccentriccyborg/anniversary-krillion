@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#49354b">
+<title>Anniversary Krillion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;family=VT323&amp;display=swap">
+<style>
+:root{--bg:#06172b;--card:#102a42;--ink:#e4f4f5;--muted:#8eb6c5;--accent:#f3a0b8;--soft:#15354d;--line:#355a70}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;min-height:100dvh;padding:24px 16px;background:#07182b}#ocean{position:fixed;inset:0;z-index:-1;background:linear-gradient(#317d9b 0%,#164c70 25%,#0b2946 60%,#030a19 100%);transition:background 1s;overflow:hidden}#ocean:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#0000000b 3px 4px);pointer-events:none}#app{max-width:620px;margin:auto;padding-top:clamp(20px,8vh,90px)}.hero{text-align:center;padding:28px 12px}.eyebrow,.category,.resultlabel{font-size:11px;letter-spacing:2px;color:#9ed6df}h1{font-size:clamp(28px,6vw,48px);text-transform:uppercase;letter-spacing:3px;line-height:1.15;text-shadow:3px 3px #081c32;margin:16px 0}h2{line-height:1.4}.heart{font-size:32px;color:var(--accent)}.card{background:#091c30e8;border:2px solid #52778a;box-shadow:5px 5px #03102099;padding:24px;margin:16px 0}.muted,.clue{color:var(--muted);font-size:13px;line-height:1.7}button,input{font:inherit}button{cursor:pointer}.primary{width:100%;padding:15px;background:#a6dce1;color:#08273a;border:2px solid #d4f4f2;box-shadow:0 4px #467e91;font-weight:bold;text-transform:uppercase;letter-spacing:1px}.primary:hover{background:#e0f7f7}input{width:100%;padding:15px;background:#061626;border:2px solid #52778a;color:white;margin-bottom:14px;outline:none;font-size:16px}input:focus{border-color:#b8e5eb}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:bold;margin:12px 0}.track{height:5px;background:#28475e;overflow:hidden}.fill{height:100%;background:#9ed6df;transition:width .3s}.timer{font-size:25px;border:2px solid #9ed6df;border-radius:50%;width:58px;height:58px;display:grid;place-items:center}.question{font-size:clamp(18px,4vw,25px);line-height:1.45;margin:20px 0}.clue{margin-bottom:16px}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:#102a42;color:var(--ink);border:1px solid #52778a;padding:12px 5px;min-height:48px}.choice:hover{background:#31556b}.feedback{padding:22px 12px;text-align:center;color:#f5c0ce;background:#102a42;line-height:1.7;border:1px solid #52778a;margin-top:12px}.resultrow{padding:16px 0;border-bottom:1px solid var(--line)}.resultquestion{font-size:14px;margin:8px 0}.resultanswer{color:#f3b2c6;overflow-wrap:anywhere}.finalnote{text-align:center;padding:25px;background:#091c30e8;border:1px solid #52778a;line-height:1.7;color:#f3b2c6}.footer{text-align:center;font-size:11px;color:var(--muted);padding:16px}.depthline{position:absolute;left:0;right:0;border-top:1px dashed #a9dce333;color:#a9dce388;font-size:10px;padding:7px 12px;text-align:right}.krill{position:absolute;left:8%;top:35%;width:96px;image-rendering:pixelated;transition:top .8s ease;opacity:.85}.hud{display:flex;justify-content:space-between;gap:10px;color:#a9dce3;font-size:12px;letter-spacing:1px}.hud b{display:block;color:white;font-size:22px;margin-top:5px}.surface{position:absolute;top:0;width:100%;height:15px;background:repeating-linear-gradient(90deg,#a3dbe5 0 30px,#6fb8cc 30px 60px);opacity:.7}@media(max-width:700px){.krill{left:2%;width:48px;opacity:.4}.depthline{font-size:8px}.card{padding:17px}#app{padding-top:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Retro arcade typography */
+
+body{font-family:'VT323',ui-monospace,monospace;font-size:22px}h1,h2,.primary,.hud b{font-family:'Pixelify Sans',ui-monospace,monospace}h1{letter-spacing:0}.eyebrow,.category,.resultlabel,.topline,.hud,.footer{font-size:16px;letter-spacing:1px}.muted,.clue,.resultquestion{font-size:19px}.question{font-size:clamp(23px,5vw,30px);line-height:1.2}input{font-size:24px}.primary,.choice{font-size:20px}.timer{font-size:32px}.depthline{font-size:14px}
+</style>
+</head>
+<body><div id="ocean" aria-hidden="true"><div class="surface"></div><div class="depthline" style="top:20%">SUNLIT SHALLOWS</div><div class="depthline" style="top:42%">TWILIGHT ZONE</div><div class="depthline" style="top:64%">MIDNIGHT ZONE</div><div class="depthline" style="top:86%">THE ABYSS</div><svg class="krill" id="krill" viewBox="0 0 24 16" shape-rendering="crispEdges"><path fill="#f58ba7" d="M3 5h3V3h9v2h4v3h2v3h-4v2H8v-2H5V9H3z"/><path fill="#ffbac9" d="M6 5h10v2H6zM8 11h2v4H8zM12 11h2v3h-2z"/><path fill="#f58ba7" d="M3 5H1V2h1v2h3zM4 4V1h1v3z"/><path fill="#17233c" d="M5 6h2v2H5z"/></svg></div>
+<main id="app">
+<section id="intro">
+ <div class="hero"><div class="eyebrow">THE ANNIVERSARY DIVE</div><h1>Anniversary Krillion</h1><div class="heart">♡</div></div>
+ <div class="card">
+  <h2>Welcome, lover.</h2>
+  <p class="muted">Seven questions about us, followed by one very important bonus round.</p>
+  <p class="muted">You have 30 seconds for each question. Every round is worth 1,000 points.</p>
+  
+  <button class="primary" id="start">Begin the deep dive ♡</button>
+ </div>
+</section>
+<section id="game" class="hidden"><div class="hud"><span>DEPTH<b id="depth">0 m</b></span><span>THE ANNIVERSARY DIVE</span></div>
+ <div class="topline"><span id="round">QUESTION 1 OF 7</span><span id="score">0 POINTS</span></div>
+ <div class="track"><div class="fill" id="progress" style="width:0%"></div></div>
+ <div class="card" style="margin-top:17px">
+  <div class="topline" style="margin-top:0"><span class="category" id="category"></span><span class="timer" id="timer">30s</span></div>
+  <div class="track"><div class="fill" id="timebar" style="width:100%"></div></div>
+  <h2 class="question" id="question"></h2><div class="clue" id="clue"></div>
+  <div id="textArea"><input id="guess" placeholder="Your answer..." autocomplete="off" aria-label="Your answer"><button class="primary" id="submit">Dive ▼</button></div>
+  <div id="options" class="options hidden"></div><div id="feedback" class="feedback hidden"></div>
+  <button class="primary hidden" id="next" style="margin-top:15px">Continue →</button>
+ </div>
+ <div class="footer"></div>
+</section>
+<section id="results" class="hidden">
+ <div class="hero"><div class="eyebrow">YOU MADE IT!</div><h1>Deep Dive Complete ♡</h1><div style="font:13px 'Pixelify Sans',monospace">Your final score</div><div id="finalScore" style="font:bold 45px 'Pixelify Sans',monospace;margin:13px">0 / 8000</div><div style="font:13px 'Pixelify Sans',monospace;color:#eee">Every point earned, every memory treasured.</div></div>
+ <div class="card"><h2>Your answers</h2><div id="recap"></div></div>
+ <div class="finalnote"><div style="font-size:25px">♡</div>P.S. I love you and I'm so, so, so, sorry<div style="font-size:25px;margin-top:10px">♥</div></div>
+</section>
+</main>
+<script>
+"use strict";
+const questions=[
+{category:"THE MEET-CUTE",question:"Where did our meet-cute almost not happen?",clue:"Word 1: Residency · Word 2: 305<br>Last-minute ascribed rendezvous for our meet cute.",answers:["habitat centre","india habitat centre","habitat hotel","residency","habitat residency","ihc"]},
+{category:"THE NON-VEG PLATTER DEBATE",question:"What was our discourse vis-à-vis the non-veg platter about?",answers:["ketchup","pudina chutney","green chutney","no ketchup","no sauce","ketchup vs chutney","ketchup vs pudina chutney","ketchup vs green chutney","ketchup and chutney","sauce and chutney"]},
+{category:"THE FIRST CALL",question:"Where did you drunk-call me from for the first time?",answers:["bob's","bobs","auto","auto back from bob's","home"]},
+{category:"POETRY CORNER",question:"What was my first poem to you about?",answers:["beer","foam in my beer","foam in my glass","beer foam"]},
+{category:"SLEEPY MEMORIES",question:"When was the first time we slept on call?",answers:["vivaan's party","houseparty","vivaan's houseparty","housewarming","vivaan's housewarming"]},
+{category:"GIFTED WITH LOVE",question:"What was your gift to me for National Boyfriend's Day?",answers:["lego","lego flowers","flowers","lego flower set"]},
+{category:"THE SOUNDTRACK",question:"What song did we talk about that I said was my favourite track and you'd heard a cover of that you really liked?",answers:["fire and the thud","fire and thud","the fire and the thud"]},
+{category:"BONUS ROUND",question:"How big of a doodoohead is Sabal for not realising that the way to reassure is not to talk about a hypothetical that involves something that you might potentially be insecure about in the first place but to express how much he loves you as you are and will continue to do so no matter how you look or where you are in life?",bonus:true,answers:["Big","Biiiiiiiiig","Huge","Humoungous","Ginormous","Engorged pimple","Big Shaq","Wembyyyy","The biggest there ever was","All of the above"]}
+];
+const reassurance="That's okay, you get 1000 points for being my hot sexy little princess anyway. i love you";
+const $=id=>document.getElementById(id);
+const normalize=s=>String(s??"").toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+let index=0,score=0,remaining=30,elapsed=0,timer=null,locked=false,responses=[];
+function updateDepth(){ $("depth").textContent=score.toLocaleString()+" m"; $("krill").style.top=(12+score/8000*76)+"%"; const t=score/8000; $("ocean").style.background=`linear-gradient(rgb(${Math.round(49-44*t)},${Math.round(125-112*t)},${Math.round(155-131*t)}),#030a19)`; }
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null;}}
+function begin(){ $("intro").classList.add("hidden");$("results").classList.add("hidden");$("game").classList.remove("hidden");index=0;score=0;responses=[];updateDepth();showQuestion();}
+function showQuestion(){
+ stopTimer();locked=false;remaining=30;elapsed=0;
+ const q=questions[index];
+ $("round").textContent=index===7?"BONUS ROUND":"QUESTION "+(index+1)+" OF 7";
+ $("score").textContent=score.toLocaleString()+" POINTS";
+ $("progress").style.width=(index/8*100)+"%";
+ $("category").textContent=q.category;$("question").textContent=q.question;
+ $("clue").innerHTML=q.clue||"";$("clue").classList.toggle("hidden",!q.clue);
+ $("timer").textContent="30s";$("timebar").style.width="100%";
+ $("feedback").classList.add("hidden");$("next").classList.add("hidden");
+ $("textArea").classList.toggle("hidden",!!q.bonus);
+ $("options").classList.toggle("hidden",!q.bonus);
+ $("guess").value="";$("guess").disabled=false;$("submit").disabled=false;
+ $("options").replaceChildren();
+ if(q.bonus)q.answers.forEach(answer=>{
+  const b=document.createElement("button");b.type="button";b.className="choice";b.textContent=answer;
+  b.addEventListener("click",()=>submit(answer));$("options").appendChild(b);
+ });
+ timer=setInterval(tick,1000);
+}
+function tick(){
+ if(locked)return;
+ elapsed++;remaining--;
+ $("timer").textContent=remaining+"s";
+ $("timebar").style.width=Math.max(0,remaining/30*100)+"%";
+ if(remaining<=0)submit("",true);
+}
+function submit(answer,timeout=false){
+ if(locked)return;
+ const q=questions[index],value=String(answer??"");
+ const autoAccepted=elapsed>=7||timeout;
+ const correct=q.answers.some(a=>normalize(a)===normalize(value));
+ if(!autoAccepted&&!correct){
+  $("feedback").textContent="Not quite! Try another answer. ♡";
+  $("feedback").classList.remove("hidden");return;
+ }
+ locked=true;stopTimer();score+=1000;responses.push(value);updateDepth();
+ $("score").textContent=score.toLocaleString()+" POINTS";
+ $("textArea").classList.add("hidden");$("options").classList.add("hidden");
+ $("feedback").textContent=correct?"Correct! 1000 points. ♡":reassurance;
+ $("feedback").classList.remove("hidden");
+ $("next").classList.remove("hidden");
+ $("next").textContent=index===7?"See your results ♡":"Descend ▼";
+}
+function showResults(){
+ stopTimer();$("game").classList.add("hidden");$("results").classList.remove("hidden");
+ $("finalScore").textContent=score.toLocaleString()+" / 8000";$("progress").style.width="100%";
+ const recap=$("recap");recap.replaceChildren();
+ questions.forEach((q,i)=>{
+  const row=document.createElement("div");row.className="resultrow";
+  const label=document.createElement("div");label.className="resultlabel";label.textContent=(i===7?"BONUS ROUND":"QUESTION "+(i+1))+" · "+q.category;
+  const question=document.createElement("div");question.className="resultquestion";question.textContent=q.question;
+  const answer=document.createElement("div");answer.className="resultanswer";answer.textContent=responses[i]||"(No answer submitted)";
+  row.append(label,question,answer);recap.appendChild(row);
+ });
+}
+$("start").addEventListener("click",begin);
+$("submit").addEventListener("click",()=>submit($("guess").value));
+$("guess").addEventListener("keydown",e=>{if(e.key==="Enter")submit($("guess").value);});
+$("next").addEventListener("click",()=>{if(index===7)showResults();else{index++;showQuestion();}});
+</script>
+</body>
+</html>
